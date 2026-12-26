@@ -1,0 +1,12 @@
+_site/
+artifacts/
+node_modules/
+npm-debug.log*
+
+# Local files
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.local
+*.log
