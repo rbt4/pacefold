@@ -1,4 +1,4 @@
-export const VERSION='32.1.0';
+export const VERSION='32.1.1';
 export const REVISION='horizon-r1';
 export const KEYS={
   prefs:'pacefoldPrefsV15',

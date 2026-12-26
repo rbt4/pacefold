@@ -15,7 +15,7 @@ export function installDaylog(ctx){
     }
     const eyeDue=ctx.currentCues.some(cue=>cue.source==='eyes'),moveDue=ctx.currentCues.some(cue=>cue.source==='move'),waterDue=ctx.currentCues.some(cue=>cue.source==='water');
     $('[data-action="eyes"]').dataset.due=String(eyeDue);$('[data-action="move"]').dataset.due=String(moveDue);$('[data-action="water"]').dataset.due=String(waterDue);
-    id('eyes-state').textContent='20-second reset';id('move-state').textContent=`${ctx.prefs.bodyCadence}-min cadence`;
+    id('eyes-state').textContent='20 seconds';id('move-state').textContent=`every ${ctx.prefs.bodyCadence} min`;
   };
 
   ctx.performAction=action=>{

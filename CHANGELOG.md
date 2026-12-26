@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.1.1
+
+- Everyday moments now show their names on a new clock instead of "Scheduled moment". Choosing prayer times or custom moments keeps names hidden until you ask for them.
+- The dial stays readable over bright photos.
+- Simpler wording in the quick log and first-time setup.
+
 ## 32.1.0
 
 - **Pick your city by name.** Settings → Rhythm now has a city search. You no longer type coordinates.

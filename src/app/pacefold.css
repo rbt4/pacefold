@@ -1536,7 +1536,9 @@ html[data-mode="home"] .view-home{gap:28px;max-width:min(1360px,100%)}
 .temp-empty{fill:none;stroke:rgba(255,255,255,.10);stroke-width:12;stroke-dasharray:2 12}
 .temp-rain{fill:#8cc8f0}
 .temp-label{fill:rgba(255,255,255,.55);font:500 17px var(--font)}
-.band-base{fill:none;stroke:rgba(255,255,255,.07);stroke-width:30}
+/* A soft dark disc keeps the dial readable over bright photos. */
+.horizon .dial{background:radial-gradient(circle closest-side,rgba(6,12,24,.42) 0 76%,rgba(6,12,24,.22) 84%,transparent 96%)}
+.band-base{fill:none;stroke:rgba(255,255,255,.14);stroke-width:30}
 .band-day{fill:none;stroke:rgba(255,214,150,.14);stroke-width:30}
 .band-twilight{fill:none;stroke:rgba(210,150,200,.14);stroke-width:30}
 .band-elapsed{fill:none;stroke:rgba(255,214,150,.20);stroke-width:30}

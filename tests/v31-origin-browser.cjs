@@ -42,7 +42,7 @@ function seed(){
 
 async function ready(page,url){
   await page.goto(url,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>window.__PACEFOLD__?.version==='32.1.0'&&document.documentElement.classList.contains('ready'));
+  await page.waitForFunction(()=>window.__PACEFOLD__?.version==='32.1.1'&&document.documentElement.classList.contains('ready'));
   await page.waitForTimeout(350);
 }
 
@@ -479,7 +479,7 @@ async function main(){
     await mobile.close();
 
     requireState(errors.length===0,'Browser errors were recorded',{errors});
-    console.log(JSON.stringify({release:'32.1.0',revision:'horizon-r1',screenshots:fs.readdirSync(output).sort(),errors},null,2));
+    console.log(JSON.stringify({release:'32.1.1',revision:'horizon-r1',screenshots:fs.readdirSync(output).sort(),errors},null,2));
   }finally{
     if(browser)await browser.close();
     server.close();

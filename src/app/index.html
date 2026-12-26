@@ -13,7 +13,7 @@
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" id="app-favicon" href="./icons/fold-mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./pacefold.css?v=32.1.0">
+  <link rel="stylesheet" href="./pacefold.css?v=32.1.1">
   <title>Pacefold — Your day, quietly kept</title>
 </head>
 <body>
@@ -40,13 +40,13 @@
       <button class="next-moment" id="next-moment" type="button" data-go="now"><span>Next</span><strong>Calculating rhythm…</strong><small></small></button>
 
       <section class="action-dock" aria-label="Quick actions">
-        <header><span><small>One tap</small><strong>Keep the day honest</strong></span><button type="button" id="clear-cues">Clear dots</button></header>
+        <header><span><small>One tap</small><strong>Quick log</strong></span><button type="button" id="clear-cues">Clear dots</button></header>
         <div class="action-grid">
           <button class="quick-action action-water" type="button" data-action="water"><i></i><span><strong>Water</strong><small id="water-state">0 / 24 oz</small></span><em id="water-meter"></em></button>
           <button class="quick-action action-prep" type="button" data-action="prep"><i></i><span><strong>Prep</strong><small id="prep-state">30 min</small></span><em></em></button>
           <button class="quick-action action-away" type="button" data-action="away"><i></i><span><strong>Step away</strong><small id="away-state">Ready</small></span><em></em></button>
           <button class="quick-action action-meal" type="button" data-action="meal"><i></i><span><strong>Meal</strong><small id="meal-state">20 min</small></span><em></em></button>
-          <button class="quick-action action-eyes" type="button" data-action="eyes"><i></i><span><strong>Look far</strong><small id="eyes-state">20-second reset</small></span><em></em></button>
+          <button class="quick-action action-eyes" type="button" data-action="eyes"><i></i><span><strong>Look far</strong><small id="eyes-state">20 seconds</small></span><em></em></button>
           <button class="quick-action action-move" type="button" data-action="move"><i></i><span><strong>Move</strong><small id="move-state">Posture reset</small></span><em></em></button>
         </div>
       </section>
@@ -105,7 +105,7 @@
     </section>
 
     <section class="view view-settings" data-view="settings" aria-label="Settings">
-      <header class="view-head"><button type="button" data-go="home">↑ Clock</button><span><small>Down from Clock</small><h1>Settings</h1><p>Set the rhythm once. Pacefold keeps it through updates.</p></span><b>Pacefold 32.1.0</b></header>
+      <header class="view-head"><button type="button" data-go="home">↑ Clock</button><span><small>Down from Clock</small><h1>Settings</h1><p>Set the rhythm once. Pacefold keeps it through updates.</p></span><b>Pacefold 32.1.1</b></header>
       <section class="settings-summary" id="settings-summary" aria-label="Current setup"></section>
       <div class="settings-layout">
         <nav class="settings-nav" id="settings-nav"><button class="active" type="button" data-settings-tab="essentials"><strong>Essentials</strong><small>Daily behaviour</small></button><button type="button" data-settings-tab="rhythm"><strong>Rhythm</strong><small>Place and moments</small></button><button type="button" data-settings-tab="care"><strong>Care</strong><small>Water and resets</small></button><button type="button" data-settings-tab="data"><strong>Data</strong><small>Backup and OneNote</small></button><button type="button" data-settings-tab="advanced"><strong>Advanced</strong><small>Recovery tools</small></button></nav>
@@ -143,7 +143,7 @@
           <section data-settings-panel="advanced" hidden>
             <header><small>Advanced</small><h2>Recovery and diagnostics</h2></header>
             <div class="data-actions"><button type="button" id="self-check"><strong>Run self-check</strong><small>Storage, schedule, offline worker and interface</small></button><button type="button" id="reset-today"><strong>Reset today’s counters</strong><small>Water and active timers only; notes stay</small></button><button class="danger" type="button" id="reset-app"><strong>Reset Pacefold</strong><small>Delete local Pacefold settings, notes and logs</small></button></div>
-            <pre id="diagnostic-output">Pacefold 32.1.0 · horizon-r1</pre>
+            <pre id="diagnostic-output">Pacefold 32.1.1 · horizon-r1</pre>
           </section>
         </div>
       </div>
@@ -163,9 +163,9 @@
   <dialog class="setup-dialog" id="setup-dialog">
     <form method="dialog"><button class="dialog-close" value="close" aria-label="Close setup">×</button></form>
     <span class="setup-mark"><img src="./icons/fold-mark.svg" alt=""></span>
-    <small>One-time setup</small><h2>Keep the clock. Choose the rhythm.</h2><p>Your existing Pacefold settings are imported automatically. New installs can start with one simple choice.</p>
+    <small>One-time setup</small><h2>Pick your daily moments.</h2><p>They appear on the dial through the day. You can change them any time in Settings.</p>
     <div class="setup-choices"><button type="button" data-setup-profile="everyday"><strong>Everyday</strong><small>Morning, midday and afternoon resets</small></button><button type="button" data-setup-profile="mindful"><strong>Mindful</strong><small>Arrive, breathe, reset and close</small></button></div>
-    <button class="secondary-button" type="button" id="setup-later">Keep defaults and continue</button>
+    <button class="secondary-button" type="button" id="setup-later">Skip for now</button>
   </dialog>
 
   <dialog class="confirm-dialog" id="confirm-dialog"><h2 id="confirm-title">Confirm</h2><p id="confirm-copy"></p><form method="dialog"><button value="cancel">Cancel</button><button class="confirm-primary" value="confirm">Continue</button></form></dialog>
@@ -175,6 +175,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script defer src="./vendor/msal-browser-5.17.1.min.js"></script>
-  <script type="module" src="./pacefold.mjs?v=32.1.0"></script>
+  <script type="module" src="./pacefold.mjs?v=32.1.1"></script>
 </body>
 </html>

@@ -193,7 +193,7 @@ export function installGuidedFoldV28(ctx){
     guide.dataset.state=next?'next':'clear';
     guideKicker.textContent=next?'UP NEXT':'ALL CLEAR';
     guideTitle.textContent=next?(ctx.clockMomentLabel?.(next)||next.label):'Nothing needs you';
-    guideDetail.textContent=next?`${ctx.relativeUntil?.(next.date,new Date())||''} · Keep doing what you are doing.`:'Pacefold will surface the next useful cue here.';
+    guideDetail.textContent=next?`${ctx.relativeUntil?.(next.date,new Date())||''}`:'Pacefold will surface the next useful cue here.';
     const now=button('v28-guide-secondary','Open Now view',next?'See Now':'View today');now.addEventListener('click',()=>ctx.go?.('now'));guideActions.append(now);
   }
 

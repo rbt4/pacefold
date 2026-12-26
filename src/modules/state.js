@@ -97,7 +97,8 @@ export function createContext(){
   const prefs=migratePrefs(rawPrefs);
   prefs.v=1;
   prefs.noteCategories=normalizeNoteCategories(prefs.noteCategories);
-  prefs.rhythmDiscretion=['names','neutral','hidden'].includes(prefs.rhythmDiscretion)?prefs.rhythmDiscretion:'neutral';
+  // A new visitor has nothing private on the dial yet, so everyday moments show their names.
+  prefs.rhythmDiscretion=['names','neutral','hidden'].includes(prefs.rhythmDiscretion)?prefs.rhythmDiscretion:localStorage.getItem(KEYS.prefs)===null?'names':'neutral';
   const rawNotes=safeGet(KEYS.notes,[]);
   const notes=normalizeV26Notes(rawNotes);
   const rawLog=safeGet(KEYS.log,{});
@@ -160,6 +161,8 @@ export function createContext(){
   };
 
   ctx.storePrefs=(patch={},reason='settings')=>{
+    // Choosing prayer times or custom moments hides names on the clock again until asked for.
+    if(patch.profile&&patch.profile!==ctx.prefs.profile&&!['everyday','mindful'].includes(patch.profile)&&!patch.rhythmDiscretion&&ctx.prefs.rhythmDiscretion==='names')patch={...patch,rhythmDiscretion:'neutral'};
     ctx.prefs=migratePrefs({...ctx.prefs,...patch});
     ctx.prefs.v=1;
     ctx.prefs.noteCategories=normalizeNoteCategories(ctx.prefs.noteCategories);
