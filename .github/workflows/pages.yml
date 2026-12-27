@@ -39,15 +39,15 @@ jobs:
           npm install --prefix /tmp/pacefold-browser-audit playwright@1.61.1
           /tmp/pacefold-browser-audit/node_modules/.bin/playwright install --with-deps chromium
       - name: Pacefold startup smoke
-        run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 60s node tests/v28-startup-smoke.cjs _site
+        run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 60s node tests/startup-browser.cjs _site
       - name: Pacefold 31 Origin browser contract
-        run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 300s node tests/v31-origin-browser.cjs _site /tmp/pacefold-31-audit
+        run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 300s node tests/app-browser.cjs _site /tmp/pacefold-screenshots
       - name: Upload visual audit
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: pacefold-31-audit-${{ github.run_id }}
-          path: /tmp/pacefold-31-audit/
+          name: pacefold-screenshots-${{ github.run_id }}
+          path: /tmp/pacefold-screenshots/
           if-no-files-found: warn
           retention-days: 7
 

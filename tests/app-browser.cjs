@@ -6,7 +6,7 @@ const path=require('node:path');
 const{chromium}=require('playwright');
 
 const site=path.resolve(process.argv[2]||'_site');
-const output=path.resolve(process.argv[3]||'/tmp/pacefold-31-audit');
+const output=path.resolve(process.argv[3]||'/tmp/pacefold-screenshots');
 fs.mkdirSync(output,{recursive:true});
 
 function serve(){

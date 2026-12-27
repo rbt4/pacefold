@@ -4,7 +4,7 @@ A calm clock for your workday. It shows the whole day on one dial, with your wea
 
 **[Open Pacefold](https://rbt4.github.io/pacefold/app/)** · [Website](https://rbt4.github.io/pacefold/) · [What's new](CHANGELOG.md)
 
-![The Pacefold clock: a 24-hour dial over a lake at dusk, with the week's weather on the left and quick buttons on the right](docs/screenshots/clock.jpg)
+![The Pacefold clock: a 24-hour dial over a lake at dusk, with the week's weather on the left and quick buttons on the right](src/assets/clock.jpg)
 
 ## What it does
 
@@ -17,8 +17,8 @@ A calm clock for your workday. It shows the whole day on one dial, with your wea
 
 <table>
 <tr>
-<td width="68%"><img src="docs/screenshots/cover.jpg" alt="The start page: a greeting, the time, search and the week ahead"></td>
-<td width="32%"><img src="docs/screenshots/mobile.jpg" alt="The clock on a phone"></td>
+<td width="68%"><img src="src/assets/start.jpg" alt="The start page: a greeting, the time, search and the week ahead"></td>
+<td width="32%"><img src="src/assets/phone.jpg" alt="The clock on a phone"></td>
 </tr>
 </table>
 

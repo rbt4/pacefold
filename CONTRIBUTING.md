@@ -13,7 +13,7 @@
 - `src/modules/` holds the app, one file per feature. `src/app/core.mjs` holds settings, time and sun calculations.
 - `src/app/pacefold.css` is the only stylesheet. Edit the relevant section; do not add a layer on top.
 - `src/bridge/morphe-edge/` is an optional browser extension for YouTube Music.
-- The content security policy is in `src/app/index.html` **and** `scripts/build-v25.mjs`. Change both when adding a service.
+- The content security policy is in `src/app/index.html` **and** `scripts/build.mjs`. Change both when adding a service.
 
 ## Never lose someone's data
 
@@ -29,8 +29,8 @@ When a default changes, settings people already saved must keep working. `tests/
 `npm run verify` runs the quick ones. The browser tests need Playwright with Chromium:
 
 ```bash
-NODE_PATH=/path/to/node_modules node tests/v28-startup-smoke.cjs _site
-NODE_PATH=/path/to/node_modules node tests/v31-origin-browser.cjs _site /tmp/pacefold-audit
+NODE_PATH=/path/to/node_modules node tests/startup-browser.cjs _site
+NODE_PATH=/path/to/node_modules node tests/app-browser.cjs _site /tmp/pacefold-audit
 ```
 
 ## Releasing

@@ -1,7 +1,7 @@
 const fs=require('fs');
 const assert=require('assert');
 const read=file=>fs.readFileSync(file,'utf8');
-const bridge=read('src/modules/music-morphe-r9.js');
+const bridge=read('src/modules/music-morphe.js');
 const engine=read('src/bridge/morphe-edge/youtube-music-engine.js');
 const worker=read('src/bridge/morphe-edge/service-worker.js');
 const manifest=JSON.parse(read('src/bridge/morphe-edge/manifest.json'));

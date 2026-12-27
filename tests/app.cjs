@@ -10,9 +10,9 @@ const pkg=JSON.parse(read('package.json'));
 const core=read('src/app/core.mjs');
 const main=read('src/modules/main.mjs');
 const cover=read('src/modules/start-cover.js');
-const guide=read('src/modules/guided-fold-v28.js');
+const guide=read('src/modules/guided-fold.js');
 const style=read('src/app/pacefold.css');
-const build=read('scripts/build-v25.mjs');
+const build=read('scripts/build.mjs');
 const worker=read('src/service-worker.js');
 const shell=read('src/app/index.html');
 const built=read(path.join(process.argv[2]||'_site','app','index.html'));
@@ -40,7 +40,7 @@ assert(style.includes('.fold-nav')&&style.includes('.fold-thumb')&&!/\.edge-nav|
 assert(style.includes('.note-filter-chips')&&style.includes('.settings-chip>span{display:grid'),'Notes filters or settings summary lost their layout');
 
 // The official YouTube player never inspects, skips, mutes or covers advertising.
-const musicPolicy=read('src/modules/music-magic-r8.js');
+const musicPolicy=read('src/modules/music-magic.js');
 assert(musicPolicy.includes('do not inspect, skip, mute or cover advertising'),'Music official-playback policy boundary is missing');
 for(const token of['skipAd','skipAds','getAdState','adState','muteAd'])assert(!new RegExp(`\\b${token}\\b`).test(musicPolicy),`Disallowed ad-control hook in the official player: ${token}`);
 
