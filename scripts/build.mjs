@@ -5,7 +5,7 @@ import{build}from'esbuild';
 const root=process.cwd();
 const source=path.join(root,'src');
 const target=path.resolve(process.argv[2]||path.join(root,'_site'));
-const RELEASE='32.1.1';
+const RELEASE='32.2.0';
 const REVISION='horizon-r1';
 if(target===root||target===path.parse(target).root)throw new Error(`Unsafe build target: ${target}`);
 
@@ -14,6 +14,7 @@ await fs.mkdir(target,{recursive:true});
 await fs.cp(source,target,{recursive:true});
 
 const APP_CSP="default-src 'none'; script-src 'self' https://www.youtube.com; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://i.ytimg.com https://geo.weather.gc.ca https://tilecache.rainviewer.com https://a.basemaps.cartocdn.com; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com https://geo.weather.gc.ca https://api.rainviewer.com https://login.microsoftonline.com https://graph.microsoft.com; frame-src https://login.microsoftonline.com https://www.youtube.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self' https://login.microsoftonline.com";
+const SIMPLE_CSP="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://geocoding-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const AUTH_CSP="default-src 'none'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
 const PUBLIC_CSP="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 const REFERRER='<meta name="referrer" content="strict-origin-when-cross-origin">';
@@ -58,6 +59,11 @@ async function prepareAppShell(){
   await fs.writeFile(file,html);
 }
 
+async function prepareSimpleShell(){
+  const file=path.join(target,'app','simple.html');
+  await fs.writeFile(file,replaceCsp(addReferrer(await fs.readFile(file,'utf8')),SIMPLE_CSP));
+}
+
 async function prepareAuthShell(){
   const file=path.join(target,'app','auth.html');let html=await fs.readFile(file,'utf8');
   html=replaceCsp(addReferrer(neutralizeVisibleName(html)),AUTH_CSP)
@@ -85,10 +91,12 @@ async function neutralizeRuntime(){
 
 await writeDailyImage();
 await prepareAppShell();
+await prepareSimpleShell();
 await prepareAuthShell();
 await preparePublicPages();
 await build({entryPoints:[path.join(source,'modules','main.mjs')],outfile:path.join(target,'app','pacefold.mjs'),bundle:true,minify:true,format:'esm',platform:'browser',target:['es2022'],legalComments:'none',sourcemap:false,charset:'utf8'});
 await neutralizeRuntime();
+await build({entryPoints:[path.join(source,'modules','simple.mjs')],outfile:path.join(target,'app','simple.mjs'),bundle:true,minify:true,format:'esm',platform:'browser',target:['es2022'],legalComments:'none',sourcemap:false,charset:'utf8'});
 
 await fs.rm(path.join(target,'modules'),{recursive:true,force:true});await fs.rm(path.join(target,'styles'),{recursive:true,force:true});await fs.rm(path.join(target,'app','core.mjs'),{force:true});
 await fs.writeFile(path.join(target,'pacefold-experience.txt'),`${RELEASE} ${REVISION}\n`);

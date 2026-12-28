@@ -36,6 +36,7 @@ import{installPalette}from'./palette.js';
 import{installCueStack}from'./cue-stack.js';
 import{installAtmosphere}from'./atmosphere.js';
 import{installCinema}from'./cinema.js';
+import{installSimpleSwitch}from'./simple-switch.js';
 
 document.documentElement.dataset.origin='v31';
 const ctx=createContext();
@@ -78,6 +79,7 @@ installPalette(ctx);
 installCueStack(ctx);
 installAtmosphere(ctx);
 installCinema(ctx);
+installSimpleSwitch(ctx);
 
 ctx.initialize().catch(error=>{
   console.error(error);

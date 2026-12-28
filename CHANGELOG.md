@@ -1,5 +1,11 @@
 # Changelog
 
+## 32.2.0
+
+- **A simple clock.** It shows the time and the next thing, and nothing else. Click when something is done, or type a number and press Enter for a timer.
+- New visitors choose between Simple and Full. If you already use Pacefold, nothing changes: switch in Settings → Essentials or from the command bar.
+- The simple clock is a separate small page, so it doesn't load the photos, weather or music. It shares your settings, day log and finished reminders with the full clock.
+
 ## 32.1.1
 
 - Everyday moments now show their names on a new clock instead of "Scheduled moment". Choosing prayer times or custom moments keeps names hidden until you ask for them.

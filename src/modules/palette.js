@@ -30,6 +30,7 @@ export function installPalette(ctx){
     {group:'Go',label:'Now',hint:'→',tone:'forest',run:go('now'),words:'next schedule'},
     {group:'Go',label:'Settings',hint:'↓',tone:'forest',run:go('settings'),words:'preferences options'},
     {group:'Go',label:'Start page',hint:'',tone:'forest',run:()=>ctx.setStartCover?.(true,{focus:true}),words:'homepage cover search google'},
+    {group:'Go',label:'Simple clock',tone:'forest',run:()=>ctx.openSimpleClock?.(),words:'minimal mode deskline switch'},
     {group:'Log',label:'Log water',tone:'water',run:act('water'),words:'drink sip hydrate'},
     {group:'Log',label:'Log a distance look',tone:'eyes',run:act('eyes'),words:'eyes 20 look far'},
     {group:'Log',label:'Log movement',tone:'move',run:act('move'),words:'stretch walk body'},

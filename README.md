@@ -22,9 +22,17 @@ A calm clock for your workday. It shows the whole day on one dial, with your wea
 </tr>
 </table>
 
+## Simple or full
+
+Only want the time and what's next? The **simple clock** shows just that. Click when something is done, or type `30` and press Enter for a timer.
+
+![The simple clock: a large time with "Midday pause in 1h 30m" underneath](src/assets/simple.jpg)
+
+You choose the first time you open Pacefold, and can switch at any time: **Settings → Essentials** in the full clock, or **Full clock** in the simple one. **[Try the simple clock](https://rbt4.github.io/pacefold/app/simple.html?simple)**
+
 ## Getting started
 
-1. [Open it](https://rbt4.github.io/pacefold/app/) and press **Open Clock**.
+1. [Open it](https://rbt4.github.io/pacefold/app/), choose **Full**, and press **Open Clock**.
 2. In **Settings → Rhythm**, search for your city to turn on the weather.
 3. Set your working hours, and pick your daily moments: everyday, mindful, prayer times or your own.
 

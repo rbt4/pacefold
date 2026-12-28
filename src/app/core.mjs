@@ -1,6 +1,7 @@
-export const VERSION='32.1.1';
+export const VERSION='32.2.0';
 export const REVISION='horizon-r1';
 export const KEYS={
+  mode:'pacefold.mode',
   prefs:'pacefoldPrefsV15',
   notes:'pacefold.notebook.entries.v2',
   log:'pacefold.dayflow.v1',

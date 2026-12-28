@@ -11,7 +11,8 @@
 ## The code
 
 - `src/modules/` holds the app, one file per feature. `src/app/core.mjs` holds settings, time and sun calculations.
-- `src/app/pacefold.css` is the only stylesheet. Edit the relevant section; do not add a layer on top.
+- `src/modules/simple.mjs` with `src/app/simple.html` and `simple.css` is the simple clock. Keep it to the time and one next thing. `src/app/mode.js` opens it for people who chose it.
+- `src/app/pacefold.css` is the full clock's only stylesheet. Edit the relevant section; do not add a layer on top.
 - `src/bridge/morphe-edge/` is an optional browser extension for YouTube Music.
 - The content security policy is in `src/app/index.html` **and** `scripts/build.mjs`. Change both when adding a service.
 
@@ -19,6 +20,7 @@
 
 These names are old on purpose. Renaming one would lose people's notes or settings:
 
+- `pacefold.mode` and `pacefold.simple.timer.v1` (simple clock) in local storage
 - `pacefoldPrefsV15`, `pacefold.notebook.entries.v2`, `pacefold.dayflow.v1` in local storage
 - `pacefold-v26` (reminders) and `pacefold-v25` (backup file handle) in IndexedDB
 
@@ -30,6 +32,7 @@ When a default changes, settings people already saved must keep working. `tests/
 
 ```bash
 NODE_PATH=/path/to/node_modules node tests/startup-browser.cjs _site
+NODE_PATH=/path/to/node_modules node tests/simple-browser.cjs _site
 NODE_PATH=/path/to/node_modules node tests/app-browser.cjs _site /tmp/pacefold-audit
 ```
 

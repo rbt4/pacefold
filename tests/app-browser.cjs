@@ -42,7 +42,7 @@ function seed(){
 
 async function ready(page,url){
   await page.goto(url,{waitUntil:'domcontentloaded'});
-  await page.waitForFunction(()=>window.__PACEFOLD__?.version==='32.1.1'&&document.documentElement.classList.contains('ready'));
+  await page.waitForFunction(()=>window.__PACEFOLD__?.version==='32.2.0'&&document.documentElement.classList.contains('ready'));
   await page.waitForTimeout(350);
 }
 
@@ -120,7 +120,8 @@ async function main(){
 
     const shell=await page.evaluate(()=>({
       styles:[...document.styleSheets].map(sheet=>sheet.href).filter(href=>href&&href.includes('/app/')),
-      runtimes:[...document.scripts].map(script=>script.src).filter(src=>src&&!src.includes('msal-')&&src.includes('/app/')),
+      // mode.js only decides between the full and simple clocks; it is not a second runtime.
+      runtimes:[...document.scripts].map(script=>script.src).filter(src=>src&&!src.includes('msal-')&&!src.endsWith('/app/mode.js')&&src.includes('/app/')),
       clockText:document.querySelector('.view-home').innerText,
       discretion:window.__PACEFOLD__.prefs.rhythmDiscretion
     }));
@@ -423,6 +424,7 @@ async function main(){
     await night.close();
 
     const firstRun=await browser.newContext({viewport:{width:900,height:760},timezoneId:'America/New_York',serviceWorkers:'block'}),fresh=await firstRun.newPage();
+    await fresh.addInitScript(()=>localStorage.setItem('pacefold.mode','full'));
     fresh.on('pageerror',error=>errors.push(`first-run pageerror: ${error.stack||error.message}`));
     await ready(fresh,`${origin}/app/`);await fresh.waitForTimeout(500);
     requireState(await fresh.locator('#setup-dialog[open]').count()===0,'Setup must not block a fresh launch',{});
@@ -479,7 +481,7 @@ async function main(){
     await mobile.close();
 
     requireState(errors.length===0,'Browser errors were recorded',{errors});
-    console.log(JSON.stringify({release:'32.1.1',revision:'horizon-r1',screenshots:fs.readdirSync(output).sort(),errors},null,2));
+    console.log(JSON.stringify({release:'32.2.0',revision:'horizon-r1',screenshots:fs.readdirSync(output).sort(),errors},null,2));
   }finally{
     if(browser)await browser.close();
     server.close();

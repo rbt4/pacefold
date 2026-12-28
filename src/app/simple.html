@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f0ece3">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="Clock">
+  <meta name="description" content="The time and what's next. Nothing else.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" id="app-favicon" href="./icons/fold-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./simple.css?v=32.2.0">
+  <title>Clock</title>
+</head>
+<body>
+  <main id="clock" hidden>
+    <h1 class="sr-only">Clock</h1>
+    <time id="time"><span id="time-main">--:--</span><small id="period"></small></time>
+    <button id="next" type="button"><span id="next-text"></span><small id="next-hint"></small></button>
+    <form id="timer-form" hidden><label for="timer-input">Timer</label><input id="timer-input" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="30"><span>min</span><button type="submit">Start</button></form>
+    <p class="sr-only" id="live" role="status"></p>
+  </main>
+
+  <main id="choose" aria-labelledby="choose-title" hidden>
+    <h1 id="choose-title">How much clock do you want?</h1>
+    <div>
+      <button type="button" id="choose-simple"><strong>Simple</strong><span>The time and what’s next. Nothing else.</span></button>
+      <button type="button" id="choose-full"><strong>Full</strong><span>Your day on a dial, with weather, notes, reminders and music.</span></button>
+    </div>
+    <p>You can switch whenever you like.</p>
+  </main>
+
+  <footer id="actions" hidden>
+    <button type="button" id="timer-button">Timer</button>
+    <button type="button" id="settings-button">Settings</button>
+    <button type="button" id="full-button">Full clock</button>
+  </footer>
+
+  <dialog id="settings" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">Settings</h2><button type="button" id="settings-close">Done</button></header>
+    <form id="city-form"><label for="city">City</label><div><input id="city" type="search" autocomplete="off" placeholder="Search for a city"><button type="submit">Search</button></div></form>
+    <div id="city-results" aria-live="polite"></div>
+    <p class="note" id="city-status"></p>
+    <label class="row">Daily moments<select id="profile"><option value="everyday">Everyday</option><option value="mindful">Mindful</option><option value="muslim">Prayer times</option><option value="custom">My own</option></select></label>
+    <p class="note" id="profile-note"></p>
+    <div id="prayer-options">
+      <label class="row">Fajr and Isha angle<select id="method"><option value="18">18°</option><option value="15">15°</option></select></label>
+      <label class="row">Asr<select id="asr"><option value="standard">Standard</option><option value="hanafi">Later (Hanafi)</option></select></label>
+    </div>
+    <label class="row">Show names on the clock<input id="names" type="checkbox"></label>
+    <label class="row">Water reminders<input id="water" type="checkbox"></label>
+  </dialog>
+  <script type="module" src="./simple.mjs?v=32.2.0"></script>
+</body>
+</html>

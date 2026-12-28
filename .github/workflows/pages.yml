@@ -40,6 +40,9 @@ jobs:
           /tmp/pacefold-browser-audit/node_modules/.bin/playwright install --with-deps chromium
       - name: Pacefold startup smoke
         run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 60s node tests/startup-browser.cjs _site
+      - name: Simple clock browser test
+        run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 120s node tests/simple-browser.cjs _site
+
       - name: Pacefold 31 Origin browser contract
         run: NODE_PATH=/tmp/pacefold-browser-audit/node_modules timeout 300s node tests/app-browser.cjs _site /tmp/pacefold-screenshots
       - name: Upload visual audit
